@@ -1,0 +1,159 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:room_number",
+ "creation": "2026-02-09 18:46:26.916433",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "room_details_section",
+  "floor",
+  "room_number",
+  "view",
+  "column_break_zfjh",
+  "current_status",
+  "image",
+  "room_type_section",
+  "room_type",
+  "price",
+  "bed_size",
+  "description",
+  "column_break_gakw",
+  "extra_bed",
+  "maximum_members",
+  "section_break_fhbb",
+  "facilities"
+ ],
+ "fields": [
+  {
+   "fieldname": "floor",
+   "fieldtype": "Select",
+   "label": "Floor",
+   "options": "First\nSecond\nThird"
+  },
+  {
+   "fieldname": "room_number",
+   "fieldtype": "Data",
+   "label": "Room Number",
+   "unique": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "room_details_section",
+   "fieldtype": "Section Break",
+   "label": "Room Details"
+  },
+  {
+   "fieldname": "view",
+   "fieldtype": "Select",
+   "label": "View",
+   "options": "Garden\nPool\nSea"
+  },
+  {
+   "fieldname": "column_break_zfjh",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "current_status",
+   "fieldtype": "Select",
+   "label": "Current Status",
+   "options": "Available\nOccupied\nUnder Maintence"
+  },
+  {
+   "fieldname": "image",
+   "fieldtype": "Attach Image",
+   "label": "Image"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "room_type_section",
+   "fieldtype": "Section Break",
+   "label": "Room Type"
+  },
+  {
+   "fieldname": "room_type",
+   "fieldtype": "Link",
+   "label": "Room Type",
+   "options": "Hotel Room Type"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_fhbb",
+   "fieldtype": "Section Break",
+   "label": "In-house services"
+  },
+  {
+   "fieldname": "facilities",
+   "fieldtype": "Table",
+   "label": "Facilities",
+   "options": "Facilities"
+  },
+  {
+   "fetch_from": "room_type.price",
+   "fieldname": "price",
+   "fieldtype": "Currency",
+   "label": "Price"
+  },
+  {
+   "fetch_from": "room_type.bed_size",
+   "fieldname": "bed_size",
+   "fieldtype": "Data",
+   "label": "Bed Size"
+  },
+  {
+   "fetch_from": "room_type.description",
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "column_break_gakw",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "room_type.extra_bed",
+   "fieldname": "extra_bed",
+   "fieldtype": "Data",
+   "label": "Extra Bed"
+  },
+  {
+   "fetch_from": "room_type.maximum_members",
+   "fieldname": "maximum_members",
+   "fieldtype": "Data",
+   "label": "Maximum Members"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [
+  {
+   "link_doctype": "Hotel Room Type",
+   "link_fieldname": "plan_name"
+  }
+ ],
+ "modified": "2026-02-11 16:42:04.669037",
+ "modified_by": "Administrator",
+ "module": "Room Reservation Management",
+ "name": "Hotel Room",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

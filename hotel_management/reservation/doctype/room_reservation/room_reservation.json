@@ -1,0 +1,205 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "RR-.####",
+ "creation": "2026-02-12 15:36:09.186094",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "member",
+  "member_name",
+  "room_type",
+  "price",
+  "email",
+  "column_break_pfac",
+  "bed_size",
+  "about_room",
+  "room_details_section",
+  "room_number",
+  "floor",
+  "view",
+  "column_break_yuno",
+  "maximum_members",
+  "member_requirement_section",
+  "extra_bed",
+  "inhouse_services_section",
+  "in_house_services_column",
+  "facilities",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "room_type",
+   "fieldtype": "Link",
+   "label": "Room Type",
+   "options": "Hotel Room Type"
+  },
+  {
+   "fieldname": "room_details_section",
+   "fieldtype": "Section Break",
+   "label": "Room Details"
+  },
+  {
+   "fieldname": "room_number",
+   "fieldtype": "Link",
+   "label": "Room Number",
+   "options": "Hotel Room"
+  },
+  {
+   "fetch_from": "room_number.floor",
+   "fieldname": "floor",
+   "fieldtype": "Data",
+   "label": "Floor"
+  },
+  {
+   "fieldname": "member",
+   "fieldtype": "Link",
+   "label": "Member",
+   "options": "Membership",
+   "unique": 1
+  },
+  {
+   "fetch_from": "room_number.view",
+   "fieldname": "view",
+   "fieldtype": "Data",
+   "label": "View"
+  },
+  {
+   "fetch_from": "room_type.price",
+   "fieldname": "price",
+   "fieldtype": "Currency",
+   "label": "Price"
+  },
+  {
+   "fieldname": "column_break_yuno",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "room_number.maximum_members",
+   "fieldname": "maximum_members",
+   "fieldtype": "Data",
+   "label": "Maximum Members"
+  },
+  {
+   "fieldname": "column_break_pfac",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "room_type.bed_size",
+   "fieldname": "bed_size",
+   "fieldtype": "Data",
+   "label": "Bed Size"
+  },
+  {
+   "fetch_from": "room_type.description",
+   "fieldname": "about_room",
+   "fieldtype": "Small Text",
+   "label": "About Room"
+  },
+  {
+   "fieldname": "member_requirement_section",
+   "fieldtype": "Section Break",
+   "label": "Member Requirement"
+  },
+  {
+   "fieldname": "extra_bed",
+   "fieldtype": "Data",
+   "label": "Extra Bed"
+  },
+  {
+   "fieldname": "inhouse_services_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "in_house_services_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "facilities",
+   "fieldtype": "Table",
+   "label": "Facilities",
+   "options": "Facilities"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Room Reservation",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fetch_from": "member.email",
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email"
+  },
+  {
+   "fetch_from": "member.member_name",
+   "fieldname": "member_name",
+   "fieldtype": "Data",
+   "label": "Member Name"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-02-18 11:49:00.424308",
+ "modified_by": "Administrator",
+ "module": "Reservation",
+ "name": "Room Reservation",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Assistant Manager",
+   "share": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "role": "Receptionist",
+   "share": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "member_name"
+}

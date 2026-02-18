@@ -1,0 +1,170 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "MEM-.####",
+ "creation": "2026-02-09 19:06:39.968598",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "membership_entry_section",
+  "member_name",
+  "email",
+  "plan",
+  "amount",
+  "validity_days",
+  "column_break_nkfq",
+  "status",
+  "complimentry",
+  "reward_points",
+  "column_break_fooo",
+  "start_date",
+  "end_date",
+  "paid",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "member_name",
+   "fieldtype": "Data",
+   "label": "Member Name",
+   "unique": 1
+  },
+  {
+   "fieldname": "plan",
+   "fieldtype": "Link",
+   "label": "Plan",
+   "options": "Membership Plan"
+  },
+  {
+   "fetch_from": "plan.validity_days",
+   "fieldname": "validity_days",
+   "fieldtype": "Data",
+   "label": "Validity days",
+   "options": "Membership Plan",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "plan.complimentry",
+   "fieldname": "complimentry",
+   "fieldtype": "Data",
+   "label": "Complimentry",
+   "options": "Membership Plan",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "plan.amount",
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_nkfq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Active\nExpired"
+  },
+  {
+   "fetch_from": "plan.reward_point",
+   "fieldname": "reward_points",
+   "fieldtype": "Float",
+   "label": "Reward Points"
+  },
+  {
+   "fieldname": "membership_entry_section",
+   "fieldtype": "Section Break",
+   "label": "Membership Entry"
+  },
+  {
+   "fieldname": "column_break_fooo",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Datetime",
+   "label": "Start date"
+  },
+  {
+   "fieldname": "end_date",
+   "fieldtype": "Datetime",
+   "label": "End date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email"
+  },
+  {
+   "default": "0",
+   "fieldname": "paid",
+   "fieldtype": "Check",
+   "label": "Paid"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Membership",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-02-18 11:40:20.673412",
+ "modified_by": "Administrator",
+ "module": "Guest Member Management",
+ "name": "Membership",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "cancel": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Receptionist"
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "member_name"
+}

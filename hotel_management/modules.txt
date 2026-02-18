@@ -1,1 +1,4 @@
 Hotel_Management
+Room Reservation Management
+Guest Member Management
+Reservation
